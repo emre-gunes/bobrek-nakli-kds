@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Böbrek Nakli Karar Destek Sistemi
 
-## Getting Started
+Donör–alıcı eşleştirmesi için çok kriterli karar destek uygulaması.
 
-First, run the development server:
+## Kurulum
 
-```bash
+```
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+http://localhost:3000 adresinde `/register` ile hesap oluşturun. `.env.local` içindeki `AUTH_SECRET` değerini kendi değerinizle değiştirin.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Üretim için: `npm run build` ve `npm start`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Özellikler
 
-## Learn More
+- Eşleştirme ekranında aday kriter puanları, etkin ağırlıklar ve puana uygulanan öncelik bonusları açıklanır.
+- Ağırlık değişiminin aday sıralamasına etkisi karşılaştırılır; sıralamalar CSV olarak indirilebilir.
+- Simülasyon, donörleri veri veya ters sırada işler ve iki sıranın sonuçlarını karşılaştırır.
+- Simülasyon ayarları ve sonuç özetleri kullanıcı hesabına bağlı senaryo olarak saklanıp yeniden yüklenebilir.
+- Aday ve donör kayıtları eklenir, düzenlenir, silinir ve alan kurallarına göre doğrulanır.
+- Sıralama, simülasyon, senaryo ve veri işlemleri kullanıcıya özel işlem geçmişinde listelenir.
 
-To learn more about Next.js, take a look at the following resources:
+## Yapı
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Yol | İçerik |
+|---|---|
+| `src/lib/engine.ts` | ABO filtresi, HLA uyumsuzluğu, kriter puanları, AHP, simülasyon, istatistikler |
+| `src/lib/methods.ts` | Ağırlıklı toplam, TOPSIS, VIKOR |
+| `src/lib/auth.ts` | bcrypt + JWT (jose) oturum yönetimi |
+| `src/proxy.ts` | Giriş yapmamış kullanıcıyı `/login` sayfasına yönlendirir |
+| `src/app/dashboard/*` | Genel Bakış, Eşleştirme, Simülasyon, Yöntem sayfaları |
+| `data/` | CSV kaynak verileri; kullanıcı, senaryo, işlem geçmişi ve düzenlenen kayıtlar için çalışma zamanı JSON dosyaları |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Yöntemler
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Kriterler: HLA uyumu, cPRA, diyaliz süresi, MS, DRI–RRI uyumu, yaş farkı.
+AHP ağırlıkları ikili karşılaştırma matrisinden (Saaty) hesaplanır. Diğer yöntemler kaydırıcılardaki ağırlıkları kullanır.
+Tier A önceliği, aynı kan grubu bonusu ve acil durum bonusu tüm yöntemlere sonradan eklenir.

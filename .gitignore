@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# kullanici verisi
+/data/users.json
+/data/registry.json
+/data/scenarios.json
+/data/activity.json
+!.env.example
